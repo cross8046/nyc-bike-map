@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where NYC's Bike Network Falls Short · Your Name</title>
+  <meta name="description" content="A GIS project mapping New York City's bike lanes, NYC DOT's Bike Priority Districts, and cyclist and pedestrian crashes since Vision Zero began in 2014.">
+
+  <!-- Preview card when the link is shared (add images/preview.png, about 1200×630) -->
+  <meta property="og:title" content="Where NYC's Bike Network Falls Short">
+  <meta property="og:description" content="Interactive map and analysis of NYC bike lanes, Bike Priority Districts and crashes since 2014.">
+  <meta property="og:image" content="images/preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/page.css?v=1">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Your Name</a>
+      <nav aria-label="Page sections">
+        <a href="#map">Map</a>
+        <a href="#findings">Findings</a>
+        <a href="#methods">Methods</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="https://github.com/YOUR-USERNAME/nyc-bike-map" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero wrap">
+      <p class="eyebrow">GIS &amp; spatial data project</p>
+      <h1>Where NYC's bike network falls short</h1>
+      <p class="dek">
+        New York has built more than half of its bike network since Vision Zero began in 2014. This project maps
+        that network alongside the city's ten <strong>Bike Priority Districts</strong> and more than 83,000 crashes
+        that injured or killed cyclists and pedestrians, to show where new lanes are needed most.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Data processing, analysis, cartography, web development</dd></div>
+        <div><dt>Tools</dt><dd>Python, GeoPandas, Shapely, Mapbox GL JS, JavaScript</dd></div>
+        <div><dt>Data</dt><dd>NYC Open Data (NYC DOT, NYPD, City Planning), U.S. Census 2020 &amp; ACS</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="button primary" href="map.html" target="_blank" rel="noopener">Open full-screen map ↗</a>
+        <a class="button" href="https://github.com/YOUR-USERNAME/nyc-bike-map" target="_blank" rel="noopener">View the code</a>
+      </div>
+    </section>
+
+    <!-- ============ Map ============ -->
+    <section id="map" class="map-section">
+      <div class="wrap-wide">
+        <div class="map-frame">
+          <iframe src="map.html" title="Interactive map of NYC bike lanes, Bike Priority Districts and crashes" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="map-caption">
+          Click a district, bike lane or crash for details. Use the slider to step back through time.
+          Zoom with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll (two fingers on a phone), or <a href="map.html" target="_blank" rel="noopener">open the map full screen</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Findings ============ -->
+    <section id="findings" class="wrap section">
+      <p class="eyebrow">Key findings</p>
+      <h2>What the map shows</h2>
+
+      <div class="findings">
+        <article class="finding">
+          <p class="big">54%</p>
+          <h3>of today's network was built after 2014</h3>
+          <p>Of 1,089 miles of bike routes, 588 were installed since Vision Zero began, including 246 miles of protected
+            or off-street paths. That's more than half of all protected mileage in the city.</p>
+        </article>
+        <article class="finding">
+          <p class="big">38%</p>
+          <h3>of cyclist injuries happen in the priority districts</h3>
+          <p>The ten Bike Priority Districts are home to 34% of Brooklyn and Queens residents, but account for 38% of the
+            cyclists injured or killed in those boroughs since 2014.</p>
+        </article>
+        <article class="finding">
+          <p class="big">5×</p>
+          <h3>gap in bike lane coverage between districts</h3>
+          <p>Bike lanes run along 23% of streets in Bushwick but just 4.9% in East Flatbush. Neither district has a single
+            mile of protected lane. Their networks are all painted lanes and shared routes.</p>
+        </article>
+        <article class="finding">
+          <p class="big">Flat</p>
+          <h3>crash counts, despite the new lanes</h3>
+          <p>Crashes that injured a cyclist or pedestrian went from 7,380 in 2014 to 7,128 in 2025. Because many more
+            people ride today, a flat count may still mean lower risk per trip, but the raw numbers aren't falling.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Trend charts ============ -->
+    <section class="wrap section" aria-labelledby="trend-title">
+      <p class="eyebrow">Crashes over time</p>
+      <h2 id="trend-title">A decade of Vision Zero in Brooklyn &amp; Queens</h2>
+      <p class="lede">Crashes per year in which a cyclist or pedestrian was injured, and crashes in which anyone was killed.
+        Hover over a bar for its value.</p>
+
+      <div class="charts">
+        <figure class="chart-card">
+          <figcaption>Crashes injuring a cyclist or pedestrian</figcaption>
+          <div class="chart" id="chart-injury"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>Fatal crashes</figcaption>
+          <div class="chart" id="chart-fatal"></div>
+        </figure>
+      </div>
+      <p class="note">Source: NYPD Motor Vehicle Collisions, NYC Open Data. 2026 runs through December 17 (lighter bar).
+        Counts aren't adjusted for growth in cycling or traffic.</p>
+      <details class="table-toggle">
+        <summary>Show the numbers as a table</summary>
+        <div id="trend-table"></div>
+      </details>
+    </section>
+
+    <!-- ============ District table ============ -->
+    <section class="wrap section" aria-labelledby="district-title">
+      <p class="eyebrow">Bike Priority Districts</p>
+      <h2 id="district-title">How the ten districts compare</h2>
+      <p class="lede">Sorted by bike lane coverage, from least to most. "Protected" is the share of each district's bike lane
+        miles that are physically separated from traffic.</p>
+      <div class="table-scroll">
+        <table class="districts" id="district-table">
+          <thead>
+            <tr>
+              <th scope="col">District</th>
+              <th scope="col">Streets with bike lanes</th>
+              <th scope="col" class="num">Protected</th>
+              <th scope="col" class="num">Cyclists &amp; pedestrians hurt per 10k residents</th>
+              <th scope="col" class="num">Median household income</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ Methods ============ -->
+    <section id="methods" class="wrap section">
+      <p class="eyebrow">Methods</p>
+      <h2>How it was built</h2>
+      <ol class="steps">
+        <li>
+          <h3>Collect</h3>
+          <p>Downloaded NYC DOT bike routes, NYPD crash records, and borough and community district boundaries from
+            NYC Open Data. Joined 2020 Census and ACS income data to the Bike Priority Districts.</p>
+        </li>
+        <li>
+          <h3>Clean</h3>
+          <p>A Python script (GeoPandas) keeps only current bike routes, removes duplicates, and trims every layer to the
+            fields the map uses. It filters 838,000 crash records to the 83,600 involving an injured or killed cyclist or
+            pedestrian, or a death.</p>
+        </li>
+        <li>
+          <h3>Analyze</h3>
+          <p>Measured lane mileage in NY State Plane for accurate lengths, counted crashes in each district with a
+            spatial join, and calculated rates per resident and per street mile.</p>
+        </li>
+        <li>
+          <h3>Publish</h3>
+          <p>Simplified shapes and compacted the files (the crash file went from 30 MB to 14 MB), then built the map with
+            Mapbox GL JS and plain JavaScript, hosted free on GitHub Pages.</p>
+        </li>
+      </ol>
+      <p class="more">The full, repeatable pipeline is in
+        <a href="https://github.com/YOUR-USERNAME/nyc-bike-map/blob/main/scripts/prepare_data.py" target="_blank" rel="noopener"><code>scripts/prepare_data.py</code></a>.</p>
+
+      <h3 class="sub-head">Data sources</h3>
+      <ul class="sources">
+        <li><strong>Bike routes:</strong> NYC Department of Transportation, <em>New York City Bike Routes</em></li>
+        <li><strong>Crashes:</strong> NYPD, <em>Motor Vehicle Collisions – Crashes</em> (2014 onward, Brooklyn &amp; Queens)</li>
+        <li><strong>Boundaries:</strong> NYC Department of City Planning, borough and community district boundaries</li>
+        <li><strong>Bike Priority Districts:</strong> NYC DOT, joined to U.S. Census 2020 and American Community Survey data</li>
+      </ul>
+      <p class="note">All datasets from <a href="https://opendata.cityofnewyork.us/" target="_blank" rel="noopener">NYC Open Data</a>.
+        Borough populations (Brooklyn 2,736,074; Queens 2,405,464) from the 2020 Census.</p>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section id="about" class="about-section">
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Hi, I'm Your Name</h2>
+          <p>Replace this with two or three sentences about you: the kind of work you do (GIS analysis, cartography,
+            urban planning, data analysis), what interests you about transportation and cities, and the kind of role you're
+            looking for.</p>
+          <p>Replace this with a line about your background, such as your degree, certifications or past experience.</p>
+        </div>
+        <ul class="contact">
+          <li><a href="mailto:you@example.com">you@example.com</a></li>
+          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Your Name · Built with Mapbox GL JS and open data from the City of New York</div>
+  </footer>
+
+  <script src="js/page.js?v=1"></script>
+</body>
+</html>

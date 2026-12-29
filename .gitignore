@@ -1,0 +1,8 @@
+# Large raw downloads from NYC Open Data; rebuild data/ with scripts/prepare_data.py
+data/raw/bike_routes.geojson
+data/raw/borough_boundaries.geojson
+data/raw/community_districts.geojson
+data/raw/crashes.csv
+
+__pycache__/
+.DS_Store
