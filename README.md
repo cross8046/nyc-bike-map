@@ -2,8 +2,8 @@
 
 An interactive web map of New York City's bike lanes, symbolized by NYC DOT facility class, with census and bike-network statistics for the city's ten **Bike Priority Districts**.
 
-**Project page:** https://YOUR-USERNAME.github.io/nyc-bike-map/
-**Full-screen map:** https://YOUR-USERNAME.github.io/nyc-bike-map/map.html
+**Project page:** https://cross8046.github.io/nyc-bike-map/
+**Full-screen map:** https://cross8046.github.io/nyc-bike-map/map.html
 
 <!-- Add a screenshot: save one as images/screenshot.png and uncomment the next line -->
 <!-- ![Map screenshot](images/screenshot.png) -->
